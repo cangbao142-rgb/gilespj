@@ -20,16 +20,16 @@
   --text-4: rgba(26, 26, 46, 0.20);
 
   /* —— 强调：靛蓝 —— */
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: rgba(37, 99, 235, 0.08);
-  --accent-line: rgba(37, 99, 235, 0.30);
+  --accent: #0052d9;
+  --accent-hover: #366ef4;
+  --accent-soft: rgba(0, 82, 217, 0.08);
+  --accent-line: rgba(0, 82, 217, 0.30);
   --on-accent: #ffffff;
 
   /* —— 行情色（涨跌） —— */
-  --up: #16a34a;
-  --down: #dc2626;
-  --chart-blue: #2563eb;
+  --up: #2ba471;
+  --down: #d54941;
+  --chart-blue: #0052d9;
 
   /* —— 线条 / 投影 —— */
   --border: rgba(26, 26, 46, 0.12);
@@ -38,9 +38,9 @@
   --shadow: 0 1px 2px rgba(26, 26, 46, 0.04), 0 1px 0 rgba(26, 26, 46, 0.03);
   --shadow-lg: 0 24px 48px rgba(26, 26, 46, 0.14);
 
-  --radius: 4px;
+  --radius: 6px;
   --radius-sm: 3px;
-  --radius-lg: 6px;
+  --radius-lg: 9px;
 
   --glass-bg: rgba(255, 255, 255, 0.80);
   --glass-bg-solid: rgba(255, 255, 255, 0.95);
@@ -61,15 +61,15 @@ html[data-theme="dark"]:not(:has(.chart-page-lock)) {
   --text-3: rgba(238, 242, 248, 0.46);
   --text-4: rgba(238, 242, 248, 0.22);
 
-  --accent: #9ecbff;
-  --accent-hover: #b9d9ff;
-  --accent-soft: rgba(158, 203, 255, 0.10);
-  --accent-line: rgba(158, 203, 255, 0.34);
+  --accent: #4582e6;
+  --accent-hover: #6ba2f0;
+  --accent-soft: rgba(69, 130, 230, 0.10);
+  --accent-line: rgba(69, 130, 230, 0.34);
   --on-accent: #0c0f16;
 
-  --up: #4ade80;
-  --down: #f87171;
-  --chart-blue: #60a5fa;
+  --up: #56c08d;
+  --down: #f6685d;
+  --chart-blue: #4582e6;
 
   --border: rgba(238, 242, 248, 0.14);
   --border-light: rgba(238, 242, 248, 0.08);
@@ -1197,14 +1197,14 @@ html { scroll-behavior: smooth; }
 
 /* 按钮：上浮 + 阴影 */
 .btn { transition: all 0.2s ease; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 82, 217, 0.28); }
 .btn-outline:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 
 /* 音乐按钮：播放中脉动光圈 */
 .music-player-btn[aria-label="暂停音乐"] { animation: music-pulse 2.2s ease-in-out infinite; }
 @keyframes music-pulse {
   0%, 100% { box-shadow: var(--shadow); }
-  50% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0.12), var(--shadow); }
+  50% { box-shadow: 0 0 0 7px rgba(0, 82, 217, 0.12), var(--shadow); }
 }
 
 /* ============ 排版装饰（编辑风） ============ */
