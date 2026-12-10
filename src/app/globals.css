@@ -297,6 +297,37 @@ html:has(.chart-page-lock) .theme-toggle { display: none; }
   margin: 28px auto 0;
 }
 
+/* ============ 子页面 Hero（教学 / 今日盘解） ============ */
+.page-hero {
+  padding: 44px 0 26px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.page-hero .kicker { display: block; margin-bottom: 14px; }
+
+.page-hero-title {
+  font-family: var(--font-serif), "Songti SC", "STSong", "SimSun", serif;
+  font-size: clamp(30px, 4.5vw, 42px);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+
+.page-hero-sub {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--text-3);
+}
+
+.page-hero-date {
+  font-family: var(--font-jetbrains), ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
 /* ============ 标题行 ============ */
 .headerRow {
   display: flex;

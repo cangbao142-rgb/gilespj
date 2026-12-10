@@ -18,14 +18,13 @@ export default async function TeachingPage() {
 
   return (
     <div className="container">
-      <div className="headerRow">
-        <div className="headerTitle">
-          <h2>教学</h2>
-        </div>
-        <div className="headerDesc">
-          <p>交易教学内容，从基础到进阶，从K线到宏观</p>
-        </div>
-      </div>
+      <section className="page-hero">
+        <p className="kicker">Teaching · 教学频道</p>
+        <h1 className="page-hero-title">教学</h1>
+        <p className="page-hero-sub">
+          交易教学内容，从基础到进阶，从K线到宏观 · 共 {total} 篇
+        </p>
+      </section>
 
       <PostList initialData={data} initialTotal={total} category="teaching" />
     </div>

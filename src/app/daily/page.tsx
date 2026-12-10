@@ -18,14 +18,13 @@ export default async function DailyPage() {
 
   return (
     <div className="container">
-      <div className="headerRow">
-        <div className="headerTitle">
-          <h2>今日盘解</h2>
-        </div>
-        <div className="headerDesc">
-          <p>今日市场分析</p>
-        </div>
-      </div>
+      <section className="page-hero">
+        <p className="kicker">Daily · 每日盘解</p>
+        <h1 className="page-hero-title">今日盘解</h1>
+        <p className="page-hero-sub">
+          <span className="page-hero-date">{dateStr}</span> · 今日市场分析
+        </p>
+      </section>
 
       <DailyTabs articles={dailyArticles} dateStr={dateStr} />
     </div>
