@@ -32,9 +32,9 @@
   --chart-blue: #2563eb;
 
   /* —— 光斑（白底淡色马卡龙） —— */
-  --aurora-1: rgba(147, 197, 253, 0.55);
-  --aurora-2: rgba(196, 181, 253, 0.50);
-  --aurora-3: rgba(249, 168, 212, 0.45);
+  --aurora-1: rgba(199, 219, 255, 0.90);
+  --aurora-2: rgba(224, 214, 255, 0.90);
+  --aurora-3: rgba(255, 214, 232, 0.85);
 
   /* —— 线条 / 投影 —— */
   --border: rgba(26, 26, 46, 0.12);
@@ -76,9 +76,9 @@ html[data-theme="dark"]:not(:has(.chart-page-lock)) {
   --down: #f87171;
   --chart-blue: #60a5fa;
 
-  --aurora-1: rgba(59, 130, 246, 0.50);
-  --aurora-2: rgba(139, 92, 246, 0.50);
-  --aurora-3: rgba(236, 72, 153, 0.40);
+  --aurora-1: rgba(60, 120, 255, 0.60);
+  --aurora-2: rgba(150, 70, 255, 0.60);
+  --aurora-3: rgba(255, 70, 160, 0.48);
 
   --border: rgba(238, 242, 248, 0.14);
   --border-light: rgba(238, 242, 248, 0.08);
@@ -105,17 +105,16 @@ body {
 }
 
 /* ============ 光斑背景（亮色淡彩 / 暗色浓彩） ============ */
-body::before {
-  content: "";
+.aurora {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  filter: blur(90px);
+  filter: blur(80px);
   background:
-    radial-gradient(circle at 15% 20%, var(--aurora-1), transparent 45%),
-    radial-gradient(circle at 85% 10%, var(--aurora-2), transparent 45%),
-    radial-gradient(circle at 55% 90%, var(--aurora-3), transparent 50%);
+    radial-gradient(circle at 18% 25%, var(--aurora-1), transparent 42%),
+    radial-gradient(circle at 82% 15%, var(--aurora-2), transparent 42%),
+    radial-gradient(circle at 58% 88%, var(--aurora-3), transparent 46%);
 }
 
 a { color: var(--accent); text-decoration: none; transition: color 0.18s ease; }
