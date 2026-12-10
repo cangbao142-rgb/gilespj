@@ -31,10 +31,9 @@
   --down: #dc2626;
   --chart-blue: #2563eb;
 
-  /* —— 光斑（亮色 · 饱和发光） —— */
-  --aurora-1: rgba(96, 165, 250, 0.75);
-  --aurora-2: rgba(167, 139, 250, 0.75);
-  --aurora-3: rgba(244, 114, 182, 0.70);
+  /* —— 背景渐变（白 → 极浅蓝）+ 顶部柔光 —— */
+  --bg-2: #eef3fb;
+  --top-glow: rgba(96, 165, 250, 0.14);
 
   /* —— 线条 / 投影 —— */
   --border: rgba(26, 26, 46, 0.12);
@@ -76,9 +75,8 @@ html[data-theme="dark"]:not(:has(.chart-page-lock)) {
   --down: #f87171;
   --chart-blue: #60a5fa;
 
-  --aurora-1: rgba(59, 130, 246, 0.90);
-  --aurora-2: rgba(139, 92, 246, 0.90);
-  --aurora-3: rgba(236, 72, 153, 0.80);
+  --bg-2: #0f1726;
+  --top-glow: rgba(59, 130, 246, 0.20);
 
   --border: rgba(238, 242, 248, 0.14);
   --border-light: rgba(238, 242, 248, 0.08);
@@ -96,7 +94,9 @@ html[data-theme="dark"]:not(:has(.chart-page-lock)) {
 body {
   font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
     "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background: var(--bg);
+  background:
+    radial-gradient(120% 55% at 50% 0%, var(--top-glow), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
   color: var(--text);
   line-height: 1.7;
   min-height: 100vh;
