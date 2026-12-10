@@ -104,28 +104,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* ============ 光斑背景（发光质感） ============ */
-.aurora {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  filter: blur(60px) saturate(1.35);
-  background:
-    radial-gradient(circle at 18% 25%, var(--aurora-1), transparent 70%),
-    radial-gradient(circle at 82% 15%, var(--aurora-2), transparent 70%),
-    radial-gradient(circle at 58% 88%, var(--aurora-3), transparent 72%);
-}
-
-/* 暗色：加白色高光核心，做出“发光”感 */
-html[data-theme="dark"]:not(:has(.chart-page-lock)) .aurora {
-  filter: blur(70px) saturate(1.4);
-  background:
-    radial-gradient(circle at 18% 25%, rgba(255, 255, 255, 0.9) 0%, var(--aurora-1) 42%, transparent 76%),
-    radial-gradient(circle at 82% 15%, rgba(255, 255, 255, 0.9) 0%, var(--aurora-2) 42%, transparent 76%),
-    radial-gradient(circle at 58% 88%, rgba(255, 255, 255, 0.85) 0%, var(--aurora-3) 42%, transparent 76%);
-}
-
+/* 光斑背景已移除，改用干净的纯色底（亮色白底 / 暗色深底） */
 a { color: var(--accent); text-decoration: none; transition: color 0.18s ease; }
 a:hover { color: var(--accent-hover); }
 img { max-width: 100%; height: auto; display: block; }
