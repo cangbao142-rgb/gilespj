@@ -1177,3 +1177,35 @@ html { scroll-behavior: smooth; }
   0%, 100% { box-shadow: var(--shadow); }
   50% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0.12), var(--shadow); }
 }
+
+/* ============ 排版装饰（编辑风） ============ */
+
+/* 大标题「HELLO」描边镂空字 */
+@supports (-webkit-text-stroke: 1px #000) {
+  .hero-title {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--text);
+  }
+}
+
+/* 文章正文首字下沉（杂志/报纸风） */
+.article-detail .content p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-serif), "Songti SC", "STSong", "SimSun", serif;
+  font-size: 3.3em;
+  line-height: 0.82;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0.06em 0.14em 0 0;
+}
+
+/* 区块标题：报头小方标 */
+.headerTitle h2::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  margin-right: 10px;
+  vertical-align: middle;
+}
