@@ -123,22 +123,19 @@ img { max-width: 100%; height: auto; display: block; }
 .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .main-content { flex: 1; padding: 24px 0 64px; }
 
-/* ============ 导航栏 ============ */
+/* ============ 导航栏（浮动胶囊 + 滑动滑块） ============ */
 .navbar {
-  background: var(--glass-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--hairline);
   position: sticky;
   top: 0;
   z-index: 100;
+  padding: 14px 0;
 }
 
 .navbar .container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 60px;
+  gap: 16px;
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 24px;
@@ -150,30 +147,82 @@ img { max-width: 100%; height: auto; display: block; }
   font-weight: 700;
   color: var(--text);
   letter-spacing: 0;
+  flex-shrink: 0;
 }
 
 .navbar .logo span { color: var(--accent); }
 
-.navbar .menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  font-size: 22px;
-  cursor: pointer;
-  color: var(--text);
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
+/* 浮动胶囊（毛玻璃） */
+.nav-capsule {
+  position: relative;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+}
+
+/* 滑动滑块（跟随激活项，300ms ease） */
+.nav-slider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: left 300ms ease, width 300ms ease;
+  z-index: 0;
+  opacity: 0;
+}
+
+.nav-links {
+  position: relative;
+  display: flex;
+  list-style: none;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 8px 16px;
+  border-radius: 12px;
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease, font-weight 0.2s ease;
+}
+
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active { color: var(--text); font-weight: 700; }
+
+/* 主题切换按钮 */
 .theme-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  margin-left: auto;
-  margin-right: 8px;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: transparent;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: var(--text-2);
   cursor: pointer;
   transition: all 0.18s ease;
@@ -185,53 +234,32 @@ html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
 html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
 html:has(.chart-page-lock) .theme-toggle { display: none; }
 
-.navbar .nav-links { display: flex; list-style: none; gap: 2px; }
-
-.navbar .nav-links a {
-  display: block;
-  padding: 7px 14px;
-  color: var(--text-2);
-  font-size: 14px;
-  font-weight: 500;
-  position: relative;
-  transition: color 0.18s ease;
+/* 移动端菜单按钮 */
+.navbar .menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--text);
 }
-
-.navbar .nav-links a::after {
-  content: "";
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 3px;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.22s ease;
-}
-
-.navbar .nav-links a:hover { color: var(--text); }
-.navbar .nav-links a.active { color: var(--accent); font-weight: 600; }
-.navbar .nav-links a.active::after,
-.navbar .nav-links a:hover::after { transform: scaleX(1); }
 
 @media (max-width: 768px) {
   .navbar .menu-toggle { display: block; }
-  .navbar .nav-links {
-    display: none;
+  .nav-capsule {
     position: absolute;
-    top: 60px;
+    top: calc(100% + 8px);
     left: 0;
     right: 0;
+    display: none;
+    border-radius: 16px;
     background: var(--glass-bg-solid);
-    backdrop-filter: blur(14px);
-    flex-direction: column;
-    padding: 8px;
-    border-bottom: 1px solid var(--border);
     box-shadow: var(--shadow-lg);
+    padding: 8px;
   }
-  .navbar .nav-links.show { display: flex; }
-  .navbar .nav-links a::after { display: none; }
+  .nav-capsule.show { display: block; }
+  .nav-links { flex-direction: column; }
+  .nav-slider { display: none; }
 }
 
 /* ============ Hero ============ */
@@ -709,6 +737,14 @@ html:has(.chart-page-lock) .theme-toggle { display: none; }
   overflow: hidden;
   pointer-events: none;
   opacity: 0.018;
+}
+
+/* 粒子背景（Canvas 星点 + 连线） */
+.particle-field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
 }
 
 .pattern-row { display: flex; white-space: nowrap; animation: pattern-scroll 40s linear infinite; }

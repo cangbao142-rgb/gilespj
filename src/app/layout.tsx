@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BackgroundPattern } from "@/components/BackgroundPattern";
+import { ParticleField } from "@/components/ParticleField";
 import { MusicPlayer } from "@/components/MusicPlayer";
 
 const inter = Inter({
@@ -86,6 +87,7 @@ export default function RootLayout({
         }}
       >
         <BackgroundPattern />
+        <ParticleField />
         <Navbar />
         <main className="main-content">{children}</main>
         <Footer />
