@@ -35,18 +35,20 @@ export function ParticleField() {
     let raf = 0;
     let running = true;
 
-    let dotColor = "rgba(90, 100, 120, 0.45)";
-    let lineRgb: [number, number, number] = [90, 100, 120];
+    let dotColor = "rgba(55, 75, 120, 0.72)";
+    let haloColor = "rgba(55, 75, 120, 0.16)";
+    let lineRgb: [number, number, number] = [55, 75, 120];
     const mouse = { x: -9999, y: -9999 };
 
-    const LINK = 120; // 星点之间的连线距离
-    const MOUSE = 150; // 鼠标连线距离
+    const LINK = 135; // 星点之间的连线距离
+    const MOUSE = 165; // 鼠标连线距离
 
     function syncTheme() {
       const dark =
         document.documentElement.getAttribute("data-theme") === "dark";
-      dotColor = dark ? "rgba(205, 214, 230, 0.42)" : "rgba(90, 100, 120, 0.45)";
-      lineRgb = dark ? [205, 214, 230] : [90, 100, 120];
+      dotColor = dark ? "rgba(190, 210, 245, 0.75)" : "rgba(55, 75, 120, 0.72)";
+      haloColor = dark ? "rgba(190, 210, 245, 0.16)" : "rgba(55, 75, 120, 0.16)";
+      lineRgb = dark ? [190, 210, 245] : [55, 75, 120];
     }
 
     function resize() {
@@ -58,13 +60,13 @@ export function ParticleField() {
       canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const target = Math.min(isMobile ? 55 : 150, Math.floor((w * h) / 16000));
+      const target = Math.min(isMobile ? 70 : 170, Math.floor((w * h) / 13000));
       particles = Array.from({ length: target }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.36,
         vy: (Math.random() - 0.5) * 0.36,
-        r: Math.random() * 1.1 + 0.5,
+        r: Math.random() * 1.3 + 0.8,
       }));
     }
 
@@ -92,7 +94,7 @@ export function ParticleField() {
           const dy = a.y - b.y;
           const dist = Math.hypot(dx, dy);
           if (dist < LINK) {
-            const alpha = (1 - dist / LINK) * 0.16;
+            const alpha = (1 - dist / LINK) * 0.30;
             ctx.strokeStyle = `rgba(${lineRgb[0]},${lineRgb[1]},${lineRgb[2]},${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -107,7 +109,7 @@ export function ParticleField() {
         const mdy = a.y - mouse.y;
         const mdist = Math.hypot(mdx, mdy);
         if (mdist < MOUSE) {
-          const alpha = (1 - mdist / MOUSE) * 0.22;
+          const alpha = (1 - mdist / MOUSE) * 0.40;
           ctx.strokeStyle = `rgba(${lineRgb[0]},${lineRgb[1]},${lineRgb[2]},${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -115,7 +117,11 @@ export function ParticleField() {
           ctx.stroke();
         }
 
-        // 画星点
+        // 画星点（光晕 + 核心）
+        ctx.fillStyle = haloColor;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r * 2.8, 0, Math.PI * 2);
+        ctx.fill();
         ctx.fillStyle = dotColor;
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
