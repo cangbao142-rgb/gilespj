@@ -7,78 +7,78 @@
    ============================================================ */
 
 :root {
-  /* —— 纸面与墨色 —— */
-  --bg: #faf8f3;
-  --bg-soft: #f4efe7;
-  --bg-mute: #eae3d6;
-  --card-bg: #ffffff;
-  --card-bg-hover: #faf6ef;
+  /* —— 宣纸与松烟 —— */
+  --bg: #f6f3ec;
+  --bg-soft: #efeade;
+  --bg-mute: #e6dfcf;
+  --card-bg: #fffdf8;
+  --card-bg-hover: #f8f4ea;
 
-  --text: #1c1915;
-  --text-2: rgba(28, 25, 21, 0.66);
-  --text-3: rgba(28, 25, 21, 0.44);
-  --text-4: rgba(28, 25, 21, 0.20);
+  --text: #232a26;
+  --text-2: rgba(35, 42, 38, 0.66);
+  --text-3: rgba(35, 42, 38, 0.44);
+  --text-4: rgba(35, 42, 38, 0.20);
 
-  /* —— 强调：朱红 —— */
-  --accent: #a53223;
-  --accent-hover: #7f261a;
-  --accent-soft: rgba(165, 50, 35, 0.07);
-  --accent-line: rgba(165, 50, 35, 0.28);
-  --on-accent: #fff7f0;
+  /* —— 强调：松柏绿 —— */
+  --accent: #3a6350;
+  --accent-hover: #2c4d3e;
+  --accent-soft: rgba(58, 99, 80, 0.08);
+  --accent-line: rgba(58, 99, 80, 0.30);
+  --on-accent: #f6f3ec;
 
   /* —— 行情色（涨跌） —— */
   --up: #16703c;
-  --down: #c0261d;
-  --chart-blue: #125a8c;
+  --down: #b0432f;
+  --chart-blue: #2f6b8f;
 
   /* —— 线条 / 投影 —— */
-  --border: rgba(28, 25, 21, 0.14);
-  --border-light: rgba(28, 25, 21, 0.08);
-  --hairline: rgba(28, 25, 21, 0.20);
-  --shadow: 0 1px 2px rgba(28, 25, 21, 0.04), 0 1px 0 rgba(28, 25, 21, 0.03);
-  --shadow-lg: 0 24px 48px rgba(28, 25, 21, 0.14);
+  --border: rgba(35, 42, 38, 0.14);
+  --border-light: rgba(35, 42, 38, 0.08);
+  --hairline: rgba(35, 42, 38, 0.18);
+  --shadow: 0 1px 2px rgba(35, 42, 38, 0.04), 0 1px 0 rgba(35, 42, 38, 0.03);
+  --shadow-lg: 0 24px 48px rgba(35, 42, 38, 0.14);
 
   --radius: 4px;
   --radius-sm: 3px;
   --radius-lg: 6px;
 
-  --glass-bg: rgba(250, 248, 243, 0.88);
-  --glass-bg-solid: rgba(250, 248, 243, 0.98);
+  --glass-bg: rgba(246, 243, 236, 0.90);
+  --glass-bg-solid: rgba(246, 243, 236, 0.98);
 
   --reading: 760px;
 }
 
 /* —— 暗色（看盘页除外，看盘页强制浅色） —— */
 html[data-theme="dark"]:not(:has(.chart-page-lock)) {
-  --bg: #171410;
-  --bg-soft: #1f1a15;
-  --bg-mute: #282218;
-  --card-bg: #1e1a15;
-  --card-bg-hover: #26201a;
+  --bg: #161a16;
+  --bg-soft: #1d231e;
+  --bg-mute: #252c26;
+  --card-bg: #1d231e;
+  --card-bg-hover: #242c26;
 
-  --text: #ece7dc;
-  --text-2: rgba(236, 231, 220, 0.68);
-  --text-3: rgba(236, 231, 220, 0.46);
-  --text-4: rgba(236, 231, 220, 0.22);
+  --text: #e6ebe5;
+  --text-2: rgba(230, 235, 229, 0.68);
+  --text-3: rgba(230, 235, 229, 0.46);
+  --text-4: rgba(230, 235, 229, 0.22);
 
-  --accent: #d0573f;
-  --accent-hover: #e0715b;
-  --accent-soft: rgba(208, 87, 63, 0.10);
-  --accent-line: rgba(208, 87, 63, 0.34);
-  --on-accent: #1c1310;
+  --accent: #7fb394;
+  --accent-hover: #96c4a8;
+  --accent-soft: rgba(127, 179, 148, 0.10);
+  --accent-line: rgba(127, 179, 148, 0.34);
+  --on-accent: #0f140f;
 
-  --up: #3aa06a;
-  --down: #e05a4a;
+  --up: #4aa877;
+  --down: #e0644f;
   --chart-blue: #4a8fc4;
 
-  --border: rgba(236, 231, 220, 0.14);
-  --border-light: rgba(236, 231, 220, 0.08);
-  --hairline: rgba(236, 231, 220, 0.20);
+  --border: rgba(230, 235, 229, 0.14);
+  --border-light: rgba(230, 235, 229, 0.08);
+  --hairline: rgba(230, 235, 229, 0.20);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 0 rgba(0, 0, 0, 0.24);
   --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.42);
 
-  --glass-bg: rgba(23, 20, 16, 0.88);
-  --glass-bg-solid: rgba(23, 20, 16, 0.98);
+  --glass-bg: rgba(22, 26, 22, 0.88);
+  --glass-bg-solid: rgba(22, 26, 22, 0.98);
 }
 
 /* ============ 基础 ============ */
@@ -239,7 +239,7 @@ html:has(.chart-page-lock) .theme-toggle { display: none; }
   text-align: center;
 }
 
-.hero .kicker { display: inline-block; margin-bottom: 22px; }
+.hero .kicker { display: block; margin-bottom: 20px; }
 
 .hero-sub {
   margin-top: 26px;

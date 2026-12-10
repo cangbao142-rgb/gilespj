@@ -9,7 +9,7 @@
 - **UI**：整体改为编辑部杂志风（纸面/墨色/朱红，衬线标题 Noto Serif SC + 无衬线正文 + 等宽数字），重写 `globals.css`，补齐文章正文排版；删除了浮动光球/鼠标光晕。
 - **性能**：全站 `force-dynamic` 改为 ISR `revalidate=60`；新增骨架屏 `loading.tsx` / 错误页 `error.tsx` / 404 `not-found.tsx`；JSON-LD 结构化数据（WebSite + BlogPosting）。
 - **后端**：旧静态管理后台（`public/admin` + `public/js` + `public/css`）已删除，迁移为 Next.js App Router（`src/app/admin/`，Supabase SSR 会话 + 中间件鉴权 + Server Actions）。
-- **安全**：文章正文 XSS 消毒（isomorphic-dompurify）、评论/点赞接口限流（内存滑动窗口）、评论分页（顶层分页 + 两层回复）。
+- **安全**：文章正文 XSS 消毒（sanitize-html，纯 JS 无 jsdom）、评论/点赞接口限流（内存滑动窗口）、评论分页（顶层分页 + 两层回复）。
 - **依赖**：新增 `isomorphic-dompurify`（本地 `npm install` 后生效）。
 
 > 注意：管理后台入口仍是 `/admin/login`；发布/编辑/删除走 Server Actions，发布后全站缓存即时刷新。
