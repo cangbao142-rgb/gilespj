@@ -49,7 +49,7 @@
 }
 
 /* —— 暗色（看盘页除外，看盘页强制浅色） —— */
-html[data-theme="dark"]:not(:has(.chart-page-lock)) {
+html[data-theme="dark"] {
   --bg: #0c0f16;
   --bg-soft: #141822;
   --bg-mute: #1c212c;
@@ -232,7 +232,6 @@ img { max-width: 100%; height: auto; display: block; }
 .theme-toggle .icon-moon { display: none; }
 html[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
 html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
-html:has(.chart-page-lock) .theme-toggle { display: none; }
 
 /* 移动端菜单按钮 */
 .navbar .menu-toggle {

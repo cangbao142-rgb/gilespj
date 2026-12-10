@@ -43,6 +43,55 @@ const TOOL_TITLES: Record<Tool | "clear", string> = {
   none: "选择", trendline: "趋势线", hline: "水平线", fibonacci: "斐波那契", rect: "矩形", clear: "清除",
 };
 
+// 主题色（跟随亮暗主题，涨跌色用 TDesign 功能色）
+function isDark() {
+  return document.documentElement.getAttribute("data-theme") === "dark";
+}
+
+function getChartTheme(dark: boolean) {
+  return dark
+    ? {
+        axisLabel: "#7b8494",
+        axisLine: "rgba(255,255,255,0.08)",
+        splitLine: "rgba(255,255,255,0.05)",
+        tooltipBg: "rgba(28,33,44,0.96)",
+        tooltipBorder: "rgba(255,255,255,0.10)",
+        tooltipText: "#e6ebf0",
+        axisPointerLine: "rgba(255,255,255,0.10)",
+        up: "#56c08d",
+        down: "#f6685d",
+        upVolume: "rgba(86,192,141,0.30)",
+        downVolume: "rgba(246,104,93,0.30)",
+        draw: "#4582e6",
+        drawPurple: "#8b7cf6",
+        fib: ["#56c08d", "#4582e6", "#8b7cf6", "#a78bfa", "#f59e0b", "#f6685d", "#f87171"],
+        zoomBg: "rgba(255,255,255,0.04)",
+        zoomFiller: "rgba(69,130,230,0.15)",
+        zoomHandle: "#4582e6",
+        rectFill: "rgba(69,130,230,0.08)",
+      }
+    : {
+        axisLabel: "#94a3b8",
+        axisLine: "rgba(0,0,0,0.06)",
+        splitLine: "rgba(0,0,0,0.04)",
+        tooltipBg: "rgba(255,255,255,0.95)",
+        tooltipBorder: "rgba(0,0,0,0.08)",
+        tooltipText: "#213547",
+        axisPointerLine: "rgba(0,0,0,0.08)",
+        up: "#2ba471",
+        down: "#d54941",
+        upVolume: "rgba(43,164,113,0.25)",
+        downVolume: "rgba(213,73,65,0.25)",
+        draw: "#0052d9",
+        drawPurple: "#7c3aed",
+        fib: ["#2ba471", "#0052d9", "#7c3aed", "#a855f7", "#e37318", "#d54941", "#e34d59"],
+        zoomBg: "rgba(0,0,0,0.02)",
+        zoomFiller: "rgba(0,82,217,0.10)",
+        zoomHandle: "#0052d9",
+        rectFill: "rgba(0,82,217,0.06)",
+      };
+}
+
 export default function ChartPage() {
   const chartRef = useRef<HTMLDivElement>(null);
   const echartsRef = useRef<any>(null);
@@ -60,9 +109,10 @@ export default function ChartPage() {
   const addHLine = (price: number) => {
     const chart = echartsRef.current;
     if (!chart) return;
+    const c = getChartTheme(isDark());
     const opt = chart.getOption();
-    if (!opt.series[0].markLine) opt.series[0].markLine = { data: [], silent: true, lineStyle: { color: "#0095ff", width: 1, type: "dashed" } };
-    opt.series[0].markLine.data.push({ yAxis: price, label: { formatter: price.toFixed(2), position: "end", color: "#0095ff", fontSize: 11 } });
+    if (!opt.series[0].markLine) opt.series[0].markLine = { data: [], silent: true, lineStyle: { color: c.draw, width: 1, type: "dashed" } };
+    opt.series[0].markLine.data.push({ yAxis: price, label: { formatter: price.toFixed(2), position: "end", color: c.draw, fontSize: 11 } });
     chart.setOption(opt);
     drawingsRef.current.push({ type: "hline", price });
   };
@@ -71,7 +121,7 @@ export default function ChartPage() {
     const chart = echartsRef.current;
     if (!chart) return;
     const opt = chart.getOption();
-    if (!opt.series[0].markLine) opt.series[0].markLine = { data: [], silent: true, lineStyle: { color: "#7c3aed", width: 1.5 } };
+    if (!opt.series[0].markLine) opt.series[0].markLine = { data: [], silent: true, lineStyle: { color: getChartTheme(isDark()).drawPurple, width: 1.5 } };
     opt.series[0].markLine.data.push([
       { coord: [p1.data[0], p1.data[1]], symbol: "circle", symbolSize: 4 },
       { coord: [p2.data[0], p2.data[1]], symbol: "circle", symbolSize: 4 },
@@ -86,7 +136,7 @@ export default function ChartPage() {
     const opt = chart.getOption();
     const y1 = Number(p1.data[1]), y2 = Number(p2.data[1]), diff = y2 - y1;
     const levels = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1];
-    const colors = ["#16a34a", "#0095ff", "#7c3aed", "#a855f7", "#ea580c", "#dc2626", "#ef4444"];
+    const colors = getChartTheme(isDark()).fib;
     if (!opt.series[0].markLine) opt.series[0].markLine = { data: [], silent: true, lineStyle: { width: 1 } };
     levels.forEach((l, i) => {
       const p = y1 + diff * l;
@@ -106,7 +156,7 @@ export default function ChartPage() {
     g.push({
       type: "rect",
       shape: { x: Math.min(px1[0], px2[0]), y: Math.min(px1[1], px2[1]), width: Math.abs(px2[0] - px1[0]), height: Math.abs(px2[1] - px1[1]) },
-      style: { fill: "rgba(0,149,255,0.06)", stroke: "#0095ff", lineWidth: 1 },
+      style: { fill: getChartTheme(isDark()).rectFill, stroke: getChartTheme(isDark()).draw, lineWidth: 1 },
       z: 100,
     });
     opt.graphic = g;
@@ -158,6 +208,7 @@ export default function ChartPage() {
   const renderChart = (data: any[]) => {
     const chart = echartsRef.current;
     if (!chart) return;
+    const c = getChartTheme(isDark());
     const dates = data.map((d) => d.time);
     const ohlc = data.map((d) => [d.open, d.close, d.low, d.high]);
     const vols = data.map((d) => d.volume);
@@ -165,19 +216,19 @@ export default function ChartPage() {
     chart.setOption({
       backgroundColor: "transparent",
       animation: false,
-      tooltip: { trigger: "axis", axisPointer: { type: "cross", lineStyle: { color: "rgba(0,0,0,0.08)" } }, backgroundColor: "rgba(255,255,255,0.95)", borderColor: "rgba(0,0,0,0.08)", textStyle: { color: "#213547", fontSize: 12 } },
+      tooltip: { trigger: "axis", axisPointer: { type: "cross", lineStyle: { color: c.axisPointerLine } }, backgroundColor: c.tooltipBg, borderColor: c.tooltipBorder, textStyle: { color: c.tooltipText, fontSize: 12 } },
       grid: [{ left: 60, right: 15, top: 20, bottom: "28%" }, { left: 60, right: 15, top: "78%", bottom: 30 }],
       xAxis: [
-        { type: "category", data: dates, gridIndex: 0, axisLabel: { color: "#94a3b8", fontSize: 11 }, axisLine: { lineStyle: { color: "rgba(0,0,0,0.06)" } }, splitLine: { show: false } },
-        { type: "category", data: dates, gridIndex: 1, axisLabel: { show: false }, axisLine: { lineStyle: { color: "rgba(0,0,0,0.06)" } }, splitLine: { show: false } },
+        { type: "category", data: dates, gridIndex: 0, axisLabel: { color: c.axisLabel, fontSize: 11 }, axisLine: { lineStyle: { color: c.axisLine } }, splitLine: { show: false } },
+        { type: "category", data: dates, gridIndex: 1, axisLabel: { show: false }, axisLine: { lineStyle: { color: c.axisLine } }, splitLine: { show: false } },
       ],
       yAxis: [
-        { scale: true, gridIndex: 0, axisLabel: { color: "#94a3b8", fontSize: 11 }, splitLine: { lineStyle: { color: "rgba(0,0,0,0.04)" } }, axisLine: { show: false } },
-        { scale: true, gridIndex: 1, axisLabel: { color: "#94a3b8", fontSize: 11 }, splitLine: { lineStyle: { color: "rgba(0,0,0,0.04)" } }, axisLine: { show: false } },
+        { scale: true, gridIndex: 0, axisLabel: { color: c.axisLabel, fontSize: 11 }, splitLine: { lineStyle: { color: c.splitLine } }, axisLine: { show: false } },
+        { scale: true, gridIndex: 1, axisLabel: { color: c.axisLabel, fontSize: 11 }, splitLine: { lineStyle: { color: c.splitLine } }, axisLine: { show: false } },
       ],
       dataZoom: [
         { type: "inside", xAxisIndex: [0, 1], start: 60, end: 100 },
-        { type: "slider", xAxisIndex: [0, 1], start: 60, end: 100, height: 15, bottom: 8, borderColor: "transparent", backgroundColor: "rgba(0,0,0,0.02)", fillerColor: "rgba(0,149,255,0.1)", handleStyle: { color: "#0095ff" }, textStyle: { color: "#94a3b8" } },
+        { type: "slider", xAxisIndex: [0, 1], start: 60, end: 100, height: 15, bottom: 8, borderColor: "transparent", backgroundColor: c.zoomBg, fillerColor: c.zoomFiller, handleStyle: { color: c.zoomHandle }, textStyle: { color: c.axisLabel } },
       ],
       series: [
         {
@@ -185,7 +236,7 @@ export default function ChartPage() {
           data: ohlc,
           xAxisIndex: 0,
           yAxisIndex: 0,
-          itemStyle: { color: "#16a34a", color0: "#dc2626", borderColor: "#16a34a", borderColor0: "#dc2626" },
+          itemStyle: { color: c.up, color0: c.down, borderColor: c.up, borderColor0: c.down },
           markLine: { data: [] },
         },
         {
@@ -193,7 +244,7 @@ export default function ChartPage() {
           data: vols,
           xAxisIndex: 1,
           yAxisIndex: 1,
-          itemStyle: { color: (p: { dataIndex: number }) => { const d = ohlc[p.dataIndex]; return d[1] >= d[0] ? "rgba(22,163,74,0.25)" : "rgba(220,38,38,0.25)"; } },
+          itemStyle: { color: (p: { dataIndex: number }) => { const d = ohlc[p.dataIndex]; return d[1] >= d[0] ? c.upVolume : c.downVolume; } },
         },
       ],
     }, true);
@@ -278,8 +329,18 @@ export default function ChartPage() {
 
     const onResize = () => echartsRef.current && echartsRef.current.resize();
     window.addEventListener("resize", onResize);
+
+    // 主题切换时重渲染 K 线颜色
+    const mo = new MutationObserver(() => {
+      if (echartsRef.current && klineDataRef.current.length > 0) {
+        renderChart(klineDataRef.current);
+      }
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     return () => {
       window.removeEventListener("resize", onResize);
+      mo.disconnect();
       echartsRef.current?.dispose();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
