@@ -31,9 +31,6 @@
   --down: #dc2626;
   --chart-blue: #2563eb;
 
-  /* —— 点阵纹理（极淡方格纸质感） —— */
-  --dot-color: rgba(26, 26, 46, 0.06);
-
   /* —— 线条 / 投影 —— */
   --border: rgba(26, 26, 46, 0.12);
   --border-light: rgba(26, 26, 46, 0.06);
@@ -74,8 +71,6 @@ html[data-theme="dark"]:not(:has(.chart-page-lock)) {
   --down: #f87171;
   --chart-blue: #60a5fa;
 
-  --dot-color: rgba(238, 242, 248, 0.07);
-
   --border: rgba(238, 242, 248, 0.14);
   --border-light: rgba(238, 242, 248, 0.08);
   --hairline: rgba(238, 242, 248, 0.20);
@@ -92,9 +87,7 @@ html[data-theme="dark"]:not(:has(.chart-page-lock)) {
 body {
   font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
     "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-  background-color: var(--bg);
-  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1.6px);
-  background-size: 24px 24px;
+  background: var(--bg);
   color: var(--text);
   line-height: 1.7;
   min-height: 100vh;
@@ -1179,14 +1172,6 @@ html { scroll-behavior: smooth; }
 }
 
 /* ============ 排版装饰（编辑风） ============ */
-
-/* 大标题「HELLO」描边镂空字 */
-@supports (-webkit-text-stroke: 1px #000) {
-  .hero-title {
-    color: transparent;
-    -webkit-text-stroke: 2px var(--text);
-  }
-}
 
 /* 文章正文首字下沉（杂志/报纸风） */
 .article-detail .content p:first-of-type::first-letter {
