@@ -352,7 +352,6 @@ html:has(.chart-page-lock) .theme-toggle { display: none; }
   color: inherit;
 }
 
-.blogRow:hover { background: var(--bg-soft); }
 .blogRow.pinned { box-shadow: inset 3px 0 0 var(--accent-line); }
 
 .blogIndex { flex-shrink: 0; width: 40px; text-align: left; }
