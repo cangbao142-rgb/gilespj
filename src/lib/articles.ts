@@ -1,5 +1,5 @@
 import { cache } from 'react'
-import { createServerSupabaseClient, createBrowserSupabaseClient } from './supabase'
+import { createServerSupabaseClient } from './supabase'
 import type { Article, CategoryType } from './types'
 
 // 服务端获取文章列表（SSR）

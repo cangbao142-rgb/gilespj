@@ -71,7 +71,7 @@ export function PostList({ initialData, initialTotal, pageSize = 10, category = 
                 <p>{post.content.replace(/<[^>]+>/g, "").substring(0, 120)}...</p>
                 <div className="rowMeta">
                   <span className="tag">{CATEGORY_LABELS[post.category as CategoryType] || post.category}</span>
-                  <span>{new Date(post.created_at).toLocaleDateString("zh-CN")}</span>
+                  <span className="date">{new Date(post.created_at).toLocaleDateString("zh-CN")}</span>
                 </div>
               </div>
               <div className="blogArrow">

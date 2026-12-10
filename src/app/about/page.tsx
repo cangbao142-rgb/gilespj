@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getStats } from "@/lib/articles";
 import type { Metadata } from "next";
 
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   description: "了解 Giles 和这个博客",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function AboutPage() {
   const stats = await getStats();
@@ -61,7 +62,7 @@ export default async function AboutPage() {
       </div>
 
       <div className="about-contact">
-        <a href="/admin/login">后台管理</a>
+        <Link href="/admin/login">后台管理</Link>
       </div>
     </div>
   );

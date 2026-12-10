@@ -32,7 +32,7 @@ export function DailyTabs({ articles, dateStr }: DailyTabsProps) {
                 {post.content.replace(/<[^>]+>/g, "").substring(0, 150)}...
               </p>
               <div className="rowMeta">
-                <span>
+                <span className="date">
                   {new Date(post.created_at).toLocaleDateString("zh-CN")}
                 </span>
               </div>

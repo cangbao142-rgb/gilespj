@@ -1,7 +1,5 @@
 import { getTodayArticles } from "@/lib/articles";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { CATEGORY_LABELS } from "@/lib/types";
 import { DailyTabs } from "@/components/DailyTabs";
 
 export const metadata: Metadata = {
@@ -9,7 +7,7 @@ export const metadata: Metadata = {
   description: "今日市场分析",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function DailyPage() {
   const dailyArticles = await getTodayArticles("daily");

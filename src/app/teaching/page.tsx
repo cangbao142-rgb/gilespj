@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "交易教学内容，从基础到进阶，从K线到宏观",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function TeachingPage() {
   const { data, total } = await getArticles({

@@ -50,29 +50,70 @@ function CommentItem({
   );
 }
 
+const PAGE_SIZE = 20;
+
 export function CommentSection({ articleId }: { articleId: string }) {
   const [comments, setComments] = useState<Comment[]>([]);
-  const [nickname, setNickname] = useState("");
+  const [nickname, setNickname] = useState<string>(() => {
+    if (typeof window === "undefined") return "";
+    try {
+      return localStorage.getItem("comment_nickname") ?? "";
+    } catch {
+      return "";
+    }
+  });
   const [content, setContent] = useState("");
   const [replyTo, setReplyTo] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
-  const loadComments = useCallback(async () => {
-    try {
-      const res = await fetch(`/api/comments?articleId=${articleId}`);
-      const d = await res.json();
-      setComments(d.comments ?? []);
-    } catch {}
-  }, [articleId]);
+  const [total, setTotal] = useState(0); // 顶层评论总数
+  const [totalAll, setTotalAll] = useState(0); // 全部评论数（含回复）
+  const [page, setPage] = useState(1);
+  const [loadingMore, setLoadingMore] = useState(false);
+
+  const fetchPage = useCallback(
+    async (p: number) => {
+      try {
+        const res = await fetch(
+          `/api/comments?articleId=${articleId}&page=${p}&pageSize=${PAGE_SIZE}`
+        );
+        const d = await res.json();
+        return {
+          comments: (d.comments ?? []) as Comment[],
+          total: d.total ?? 0,
+          totalAll: d.totalAll ?? 0,
+        };
+      } catch {
+        return { comments: [] as Comment[], total: 0, totalAll: 0 };
+      }
+    },
+    [articleId]
+  );
 
   useEffect(() => {
-    loadComments();
-  }, [loadComments]);
+    let cancelled = false;
+    fetchPage(1).then((r) => {
+      if (cancelled) return;
+      setComments(r.comments);
+      setTotal(r.total);
+      setTotalAll(r.totalAll);
+      setPage(1);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchPage]);
 
-  useEffect(() => {
-    const saved = localStorage.getItem("comment_nickname");
-    if (saved) setNickname(saved);
-  }, []);
+  async function loadMore() {
+    if (loadingMore) return;
+    setLoadingMore(true);
+    const r = await fetchPage(page + 1);
+    setComments((prev) => [...prev, ...r.comments]);
+    setTotal(r.total);
+    setTotalAll(r.totalAll);
+    setPage((p) => p + 1);
+    setLoadingMore(false);
+  }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -94,7 +135,12 @@ export function CommentSection({ articleId }: { articleId: string }) {
       if (res.ok) {
         setContent("");
         setReplyTo(null);
-        loadComments();
+        // 重新加载第一页（最新在前，新评论会出现在顶部）
+        const r = await fetchPage(1);
+        setComments(r.comments);
+        setTotal(r.total);
+        setTotalAll(r.totalAll);
+        setPage(1);
       }
     } catch {
       // ignore
@@ -103,14 +149,11 @@ export function CommentSection({ articleId }: { articleId: string }) {
     }
   };
 
-  const totalCount = comments.reduce(
-    (sum, c) => sum + 1 + (c.replies?.length ?? 0),
-    0
-  );
+  const hasMore = comments.length < total;
 
   return (
     <div className="comment-section">
-      <h3 className="comment-title">评论 ({totalCount})</h3>
+      <h3 className="comment-title">评论 ({totalAll})</h3>
 
       <form className="comment-form" onSubmit={handleSubmit}>
         <div className="comment-form-row">
@@ -158,6 +201,18 @@ export function CommentSection({ articleId }: { articleId: string }) {
           ))
         )}
       </div>
+
+      {hasMore && (
+        <div className="comment-more">
+          <button
+            className="btn btn-outline"
+            onClick={loadMore}
+            disabled={loadingMore}
+          >
+            {loadingMore ? "加载中..." : "加载更多评论"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

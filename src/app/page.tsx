@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "分享经济解读、市场分析和教学内容",
 };
 
-export const dynamic = "force-dynamic"; // SSR: 每次请求都从 Supabase 获取
+export const revalidate = 60; // ISR：60 秒内复用缓存，之后后台重新生成
 
 export default async function HomePage() {
   const { data, total } = await getArticles({ page: 1, pageSize: 10 });
@@ -17,7 +17,9 @@ export default async function HomePage() {
     <div className="container">
       {/* Hero */}
       <section className="hero">
+        <p className="kicker">Giles Blog · 经济解读 / 市场分析 / 教学</p>
         <h1 className="hero-title">HELLO</h1>
+        <p className="hero-sub">分享经济解读、市场分析和教学内容</p>
       </section>
 
       {/* Showcase 精选 */}

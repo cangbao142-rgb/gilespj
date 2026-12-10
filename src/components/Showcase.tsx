@@ -14,7 +14,8 @@ export function Showcase({ articles }: ShowcaseProps) {
     <div className="showcase">
       {withCover.map((post) => (
         <Link href={`/article/${post.id}`} key={post.id} className="showcaseCard">
-          <img src={post.cover_url!} alt={post.title} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- 封面为路过图床外链，无法枚举域名，用原生 img + 懒加载 */}
+          <img src={post.cover_url!} alt={post.title} loading="lazy" decoding="async" />
           <div className="overlay" />
           <div className="cardInfo">
             <h3>{post.title}</h3>
