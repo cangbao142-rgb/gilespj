@@ -1142,3 +1142,40 @@ html:has(.chart-page-lock) .theme-toggle { display: none; }
   .admin-main { padding: 20px 16px; }
   .admin-stats { grid-template-columns: 1fr; }
 }
+
+/* ============ 交互动效 ============ */
+html { scroll-behavior: smooth; }
+
+/* 列表行 hover：整行右移 + 编号/标题/箭头联动 */
+.blogRow { transition: transform 0.22s ease, background 0.22s ease; }
+.blogRow:hover { transform: translateX(6px); }
+.blogInfo h3 { transition: color 0.2s ease, transform 0.2s ease; }
+.blogRow:hover .blogInfo h3 { transform: translateX(3px); }
+.blogIndex span { transition: color 0.2s ease; }
+.blogRow:hover .blogIndex span { color: var(--accent); }
+
+/* Showcase 封面：hover 标题上浮 */
+.showcaseCard .cardInfo { transition: transform 0.3s ease; }
+.showcaseCard:hover .cardInfo { transform: translateY(-5px); }
+
+/* 点赞：心形弹跳 */
+.like-icon { display: inline-block; }
+.like-button.liked .like-icon { animation: like-pop 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes like-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.55); }
+  70% { transform: scale(0.85); }
+  100% { transform: scale(1); }
+}
+
+/* 按钮：上浮 + 阴影 */
+.btn { transition: all 0.2s ease; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28); }
+.btn-outline:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+
+/* 音乐按钮：播放中脉动光圈 */
+.music-player-btn[aria-label="暂停音乐"] { animation: music-pulse 2.2s ease-in-out infinite; }
+@keyframes music-pulse {
+  0%, 100% { box-shadow: var(--shadow); }
+  50% { box-shadow: 0 0 0 7px rgba(37, 99, 235, 0.12), var(--shadow); }
+}
