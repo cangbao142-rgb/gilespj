@@ -17,9 +17,8 @@ export default async function HomePage() {
     <div className="container">
       {/* Hero */}
       <section className="hero">
-        <p className="kicker">Giles Blog · 经济解读 / 市场分析 / 教学</p>
         <h1 className="hero-title">HELLO</h1>
-        <p className="hero-sub">分享经济解读、市场分析和教学内容</p>
+        <p className="kicker">经济解读 / 市场分析 / 教学</p>
       </section>
 
       {/* Showcase 精选 */}

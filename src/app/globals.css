@@ -267,7 +267,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
   text-align: center;
 }
 
-.hero .kicker { display: block; margin-bottom: 20px; }
+.hero .kicker { display: block; margin-top: 20px; }
 
 .hero-sub {
   margin-top: 26px;
