@@ -293,7 +293,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: hello-flow 8s linear infinite;
+  animation: hello-flow 20s linear infinite;
   filter: drop-shadow(0 0 14px rgba(0, 0, 0, 0.35));
 }
 
@@ -304,8 +304,8 @@ html[data-theme="dark"] .hero-title {
 }
 
 @keyframes hello-flow {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 300% 50%; }
+  0% { background-position: 300% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .hero-title::after {
