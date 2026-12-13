@@ -202,8 +202,10 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 8px 16px;
   border-radius: 12px;
   color: var(--text-2);
-  font-size: 14px;
+  font-family: var(--font-jetbrains), ui-monospace, Consolas, monospace;
+  font-size: 13px;
   font-weight: 500;
+  letter-spacing: 0.1em;
   transition: color 0.2s ease, font-weight 0.2s ease;
 }
 
@@ -1237,17 +1239,6 @@ html { scroll-behavior: smooth; }
 }
 
 /* ============ 排版装饰（编辑风） ============ */
-
-/* 文章正文首字下沉（杂志/报纸风） */
-.article-detail .content p:first-of-type::first-letter {
-  float: left;
-  font-family: var(--font-serif), "Songti SC", "STSong", "SimSun", serif;
-  font-size: 3.3em;
-  line-height: 0.82;
-  font-weight: 700;
-  color: var(--accent);
-  padding: 0.06em 0.14em 0 0;
-}
 
 /* 区块标题：报头小方标 */
 .headerTitle h2::before {
