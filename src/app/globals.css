@@ -19,11 +19,11 @@
   --text-3: rgba(26, 26, 46, 0.44);
   --text-4: rgba(26, 26, 46, 0.20);
 
-  /* —— 强调：墨色 —— */
-  --accent: #111111;
-  --accent-hover: #333333;
-  --accent-soft: rgba(0, 0, 0, 0.06);
-  --accent-line: rgba(0, 0, 0, 0.25);
+  /* —— 强调：靛蓝 —— */
+  --accent: #0052d9;
+  --accent-hover: #366ef4;
+  --accent-soft: rgba(0, 82, 217, 0.08);
+  --accent-line: rgba(0, 82, 217, 0.30);
   --on-accent: #ffffff;
 
   /* —— 行情色（涨跌） —— */
@@ -61,11 +61,11 @@ html[data-theme="dark"] {
   --text-3: rgba(238, 242, 248, 0.46);
   --text-4: rgba(238, 242, 248, 0.22);
 
-  --accent: #e6e6e6;
-  --accent-hover: #ffffff;
-  --accent-soft: rgba(255, 255, 255, 0.08);
-  --accent-line: rgba(255, 255, 255, 0.30);
-  --on-accent: #111111;
+  --accent: #4582e6;
+  --accent-hover: #6ba2f0;
+  --accent-soft: rgba(69, 130, 230, 0.10);
+  --accent-line: rgba(69, 130, 230, 0.34);
+  --on-accent: #0c0f16;
 
   --up: #56c08d;
   --down: #f6685d;
@@ -1228,14 +1228,14 @@ html { scroll-behavior: smooth; }
 
 /* 按钮：上浮 + 阴影 */
 .btn { transition: all 0.2s ease; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.20); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 82, 217, 0.28); }
 .btn-outline:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 
 /* 音乐按钮：播放中脉动光圈 */
 .music-player-btn[aria-label="暂停音乐"] { animation: music-pulse 2.2s ease-in-out infinite; }
 @keyframes music-pulse {
   0%, 100% { box-shadow: var(--shadow); }
-  50% { box-shadow: 0 0 0 7px rgba(0, 0, 0, 0.10), var(--shadow); }
+  50% { box-shadow: 0 0 0 7px rgba(0, 82, 217, 0.12), var(--shadow); }
 }
 
 /* ============ 排版装饰（编辑风） ============ */
